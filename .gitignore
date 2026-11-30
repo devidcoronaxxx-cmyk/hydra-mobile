@@ -1,0 +1,12 @@
+# Expo & React Native
+/node_modules/
+.expo/
+dist/
+build/
+android/app/build/
+android/app/debug.keystore
+.idea/
+.vscode/
+*.log
+.DS_Store
+.env

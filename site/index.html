@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hydra Mobile — Download APK</title>
+  <meta name="description" content="Hydra Mobile: client Android Big Picture con download manager e runtime Wine/Box64/DXVK. Scarica l'APK." />
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #151515;
+      --surface2: #1D1D1D;
+      --accent: #FF3366;
+      --text: #FFFFFF;
+      --muted: #A0A0A0;
+      --border: #2A2A2A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #2a0a14 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .2px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--accent);
+      display: grid; place-items: center;
+      box-shadow: 0 0 30px rgba(255,51,102,.55);
+      font-size: 20px;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 20px; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); background: rgba(255,255,255,.03);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #00D084; box-shadow: 0 0 10px #00D084; }
+    h1 {
+      font-size: clamp(38px, 7vw, 68px); line-height: 1.03; font-weight: 850;
+      letter-spacing: -1.5px; margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); font-size: clamp(16px, 2.4vw, 19px); max-width: 620px; margin: 0 auto 34px; }
+    .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 26px; border-radius: 14px; font-weight: 700; font-size: 16px;
+      text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 10px 30px rgba(255,51,102,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,51,102,.45); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface2); transform: translateY(-2px); }
+    .meta { margin-top: 16px; color: #6f6f6f; font-size: 13px; }
+
+    section { padding: 46px 0; }
+    h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface2), var(--surface));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #3a3a3a; }
+    .card .ico {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(255,51,102,.12); color: var(--accent); font-size: 22px; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: s; }
+    .step {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 20px 20px 20px;
+    }
+    .step::before {
+      counter-increment: s; content: counter(s);
+      display: inline-grid; place-items: center; width: 30px; height: 30px;
+      border-radius: 9px; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 15px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 13.5px; }
+
+    .note {
+      margin-top: 26px; padding: 18px 20px; border-radius: 14px;
+      background: rgba(255,184,0,.08); border: 1px solid rgba(255,184,0,.35);
+      color: #f2d38a; font-size: 14px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: #6f6f6f; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      background: #1d1d1d; border: 1px solid var(--border); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; opacity: 0;
+      transition: opacity .25s, transform .25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo">H</div> Hydra Mobile</div>
+      <nav>
+        <a href="#features">Funzioni</a>
+        <a href="#install">Installazione</a>
+        <a href="#download">Download</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="pill"><span class="dot"></span> Android · APK · v1.0.0</div>
+      <h1>Il launcher <span>Big Picture</span><br/>per il tuo telefono.</h1>
+      <p class="sub">Libreria, download manager torrent/HTTP e runtime Wine, Box64 e DXVK per eseguire i tuoi giochi Windows. Tutto in un'app.</p>
+      <div class="cta" id="download">
+        <a class="btn btn-primary" href="/app.apk" download>⬇ Scarica APK</a>
+        <a class="btn btn-ghost" href="#install">Come si installa</a>
+      </div>
+      <div class="meta">Non richiede root · Android 7.0+ · ~<span id="size">—</span></div>
+    </div>
+
+    <section id="features">
+      <h2>Cosa contiene</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">🎮</div><h3>Big Picture</h3><p>Home a carosello con sfondo dinamico, libreria a griglia, ricerca e dettaglio gioco in stile console.</p></div>
+        <div class="card"><div class="ico">⬇</div><h3>Download Manager</h3><p>Coda persistente per torrent e HTTP con pausa, ripresa e notifiche al completamento.</p></div>
+        <div class="card"><div class="ico">🍷</div><h3>Runtime Wine</h3><p>Wine 8.x + Box64 + DXVK via proot, avvio dei file .exe senza configurazione manuale.</p></div>
+        <div class="card"><div class="ico">🔐</div><h3>Account sicuro</h3><p>Login con token JWT conservato nel Keystore Android tramite react-native-keychain.</p></div>
+        <div class="card"><div class="ico">🔄</div><h3>Sincronizzazione</h3><p>Aggiornamento periodico della libreria in background, cache locale per l'uso offline.</p></div>
+        <div class="card"><div class="ico">🔔</div><h3>Notifiche</h3><p>Avviso di sistema al termine dei download, senza interrompere il gioco in corso.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Come installare l'APK</h2>
+      <div class="steps">
+        <div class="step"><h3>Scarica l'APK</h3><p>Tocca "Scarica APK" qui sopra e attendi la fine del download sul telefono.</p></div>
+        <div class="step"><h3>Consenti le fonti sconosciute</h3><p>Apri il file scaricato e abilita "Installa app sconosciute" per il browser o il file manager.</p></div>
+        <div class="step"><h3>Installa e apri</h3><p>Conferma l'installazione, poi apri Hydra Mobile e accedi o registrati.</p></div>
+        <div class="step"><h3>Inizializza il runtime</h3><p>Impostazioni → "Inizializza runtime" per scaricare Wine, Box64 e DXVK una sola volta.</p></div>
+      </div>
+      <div class="note">⚠️ Il runtime Wine/Box64/DXVK richiede un dispositivo ARM64 con Android 8+ e spazio libero sufficiente. Le prestazioni variano in base all'hardware.</div>
+    </section>
+
+    <footer>
+      <span>© 2026 Hydra Mobile</span>
+      <span>APK non firmato per la distribuzione sul Play Store · solo sideload</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Download avviato…</div>
+  <script>
+    (function () {
+      fetch('/app.apk', { method: 'HEAD' }).then(function (r) {
+        var len = r.headers.get('content-length');
+        if (len) {
+          var mb = (parseInt(len, 10) / (1024 * 1024)).toFixed(1);
+          document.getElementById('size').textContent = mb + ' MB';
+        } else {
+          document.getElementById('size').textContent = 'APK';
+        }
+      }).catch(function () { document.getElementById('size').textContent = 'APK'; });
+
+      var links = document.querySelectorAll('a[href="/app.apk"]');
+      links.forEach(function (a) {
+        a.addEventListener('click', function () {
+          var t = document.getElementById('toast');
+          t.classList.add('show');
+          setTimeout(function () { t.classList.remove('show'); }, 2600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
