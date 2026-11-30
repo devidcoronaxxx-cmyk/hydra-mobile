@@ -132,7 +132,7 @@
       <h1>Il launcher <span>Big Picture</span><br/>per il tuo telefono.</h1>
       <p class="sub">Libreria, download manager torrent/HTTP e runtime Wine, Box64 e DXVK per eseguire i tuoi giochi Windows. Tutto in un'app.</p>
       <div class="cta" id="download">
-        <a class="btn btn-primary" href="/app.apk" download>⬇ Scarica APK</a>
+        <a class="btn btn-primary" href="https://github.com/devidcoronaxxx-cmyk/hydra-mobile/releases/download/v1.0.0/app-debug.apk" download>⬇ Scarica APK</a>
         <a class="btn btn-ghost" href="#install">Come si installa</a>
       </div>
       <div class="meta">Non richiede root · Android 7.0+ · ~<span id="size">—</span></div>
@@ -170,7 +170,8 @@
   <div class="toast" id="toast">Download avviato…</div>
   <script>
     (function () {
-      fetch('/app.apk', { method: 'HEAD' }).then(function (r) {
+      const apkUrl = 'https://github.com/devidcoronaxxx-cmyk/hydra-mobile/releases/download/v1.0.0/app-debug.apk';
+      fetch(apkUrl, { method: 'HEAD' }).then(function (r) {
         var len = r.headers.get('content-length');
         if (len) {
           var mb = (parseInt(len, 10) / (1024 * 1024)).toFixed(1);
@@ -180,7 +181,7 @@
         }
       }).catch(function () { document.getElementById('size').textContent = 'APK'; });
 
-      var links = document.querySelectorAll('a[href="/app.apk"]');
+      var links = document.querySelectorAll('a[href="' + apkUrl + '"]');
       links.forEach(function (a) {
         a.addEventListener('click', function () {
           var t = document.getElementById('toast');
